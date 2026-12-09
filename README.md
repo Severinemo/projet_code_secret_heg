@@ -4,6 +4,8 @@ Un jeu solo de déduction inspiré du Mastermind : retrouver une combinaison de 
 
 ## État actuel
 
+**Mise à jour du 9 décembre 2026 — correctif mobile vérifié sur GitHub Pages à 375 px :** aucun débordement après chargement du CSS versionné, tableau conservé à droite des pastilles. Les observations initiales ci-dessous sont conservées ; voir le bilan détaillé « Correctif mobile à 375 px et chargement du CSS » dans « Vérifier ».
+
 **Version 1.2.0 avec API 0.2 - 09 décembre 2026
 J'ai effectué des tests d'affichage du jeu dans le navigateur et en simulation sur différents formats d'écran après avoir demandé des modifications du CSS le 25 novembre 2026 (car je n'ai pas eu le temps de tester à ce moment-là). Je m'attendais à ce que les résultats des tentatives de jeu s'affichent comme suit : les 4 couleurs proposées, suivies d'un petit tableau indiquant les couleurs bien placées et les couleurs présentes mais mal placées, le tout sur une seule ligne.
 
@@ -128,6 +130,33 @@ Les tests d’interface exécutent le véritable `app.js` contre un DOM minimal 
 - `README.md` : contrat, utilisation, résultats et limites.
 
 ## Vérifier
+
+### Correctif mobile à 375 px et chargement du CSS — 9 décembre 2026
+
+**Version concernée : 1.2.0 avec API 0.2.** Le numéro de version n’a pas changé ; les commits ci-dessous identifient les corrections.
+
+| Correction | Commit des sources (`main`) | Commit publié (`gh-pages`) |
+| --- | --- | --- |
+| Suppression du débordement mobile dans `style.css` : colonne adaptable, espacements et tableau plus compacts sur petit écran ; pastilles de 36 px conservées, indices à droite | [07417a7](https://github.com/Severinemo/projet_code_secret_heg/commit/07417a7b1f5f755a3574347abfdae37f296d57a8) | [f7f74b3](https://github.com/Severinemo/projet_code_secret_heg/commit/f7f74b308e45852e4aa0f52002b981449cbda325) |
+| Renouvellement du chargement CSS : seul le lien dans `index.html` devient `style.css?v=97c6cd98` | [ac76aeb](https://github.com/Severinemo/projet_code_secret_heg/commit/ac76aebc9f018c4e00d3f40a8c13f1f3fe160bea) | [1029854](https://github.com/Severinemo/projet_code_secret_heg/commit/102985428fd1caf8153c38b0c4f3a05db448904e) |
+
+**Diagnostic :** après le premier déploiement, le nouveau CSS était disponible par HTTP, mais la feuille réellement appliquée dans le navigateur ne contenait pas les nouvelles règles mobiles. Le panneau gardait 20 px de marge intérieure au lieu de 12 px. Les actualisations tentées n’avaient pas renouvelé cette copie. Ajouter un paramètre à l’URL du jeu ne changeait pas l’URL de sa feuille CSS. Le lien CSS versionné a permis de charger le correctif. Le niveau exact de cache responsable (navigateur ou intermédiaire) n’a pas été isolé.
+
+**Méthode :** interactions automatisées dans le navigateur intégré à Codex, rendu réel et mesures du DOM, fenêtre réglée à **375 × 812 px**. Ce contrôle utilise une largeur mobile simulée, pas un smartphone physique ni le DOM minimal des tests Node.js. **Le test final a été réalisé directement sur GitHub Pages**, en mode normal, à [cette adresse](https://severinemo.github.io/projet_code_secret_heg/?v=1029854), après le déploiement du commit `1029854`.
+
+| Contrôle | Résultat attendu | Résultat observé | Statut |
+| --- | --- | --- | --- |
+| Avant correction | Aucun débordement à 375 px | Largeur du contenu : 404 px ; bord droit partiellement coupé | Échoué |
+| Vérification locale du correctif CSS, avant publication | Deux essais conservés, tableaux à droite, aucun débordement | Deux essais joués ; contenu de page 360 px pour 360 px disponibles ; historique 295 px de contenu pour 295 px disponibles ; tableaux sur la même ligne à droite | Réussi |
+| Premiers contrôles sur GitHub Pages après correction CSS | Nouveau style chargé et aucun débordement | Ancienne feuille encore appliquée, marge intérieure 20 px et contenu 404 px | Échoué |
+| Chargement final sur GitHub Pages après versionnement du lien | Nouvelle feuille appliquée | URL CSS avec `?v=97c6cd98` ; marge intérieure calculée : 12 px | Réussi |
+| Débordement final à 375 px, après un essai | Contenu ne dépassant pas la largeur disponible | `innerWidth = 375` ; `clientWidth = scrollWidth = 360` pour la page (15 px occupés par la barre verticale) ; historique : `clientWidth = scrollWidth = 295` | Réussi |
+| Placement final du tableau | À droite des quatre pastilles, sur la même ligne, sans chevauchement | Mesures des rectangles : tableau à droite et même ligne ; bord droit vers 328 px, dans la largeur disponible ; capture contrôlée | Réussi |
+| Essai final rouge → bleu → vert → jaune | Validation, compteur et historique mis à jour ; saisie vidée | Compteur 1/10 ; essai 01 conservé dans cet ordre ; message et tableau : 1 bien placée, 2 mal placées ; quatre sélecteurs revenus à « Choisir… » | Réussi |
+
+Le [déploiement final GitHub Pages](https://github.com/Severinemo/projet_code_secret_heg/actions/runs/48281111317) s’est terminé avec succès. Le contrôle navigateur ci-dessus a été effectué après ce déploiement ; il ne repose pas uniquement sur la disponibilité HTTP.
+
+**Limites :** le secret aléatoire étant caché, les valeurs 1/2 sont des observations, pas une vérification indépendante du calcul des indices. Aucun test sur téléphone physique, de partie complète, de l’API ou de nouvelle partie n’a été effectué dans ce contrôle final. Les suites Node.js n’ont pas été relancées pour ces corrections CSS et de lien HTML. Les bilans antérieurs restent historiques ; le résultat à 375 px ne valide pas tous les appareils cités plus haut.
 
 ### Placement des indices à droite — 25 novembre 2026
 
@@ -267,6 +296,8 @@ Le code est conservé dans le [dépôt GitHub](https://github.com/Severinemo/pro
 Les règles proviennent de l’annexe **« Règles communes »**, référence `code-couleurs-1.0`, du document [Projet — Code secret en couleurs, inspiré du Mastermind](https://docs.google.com/document/d/17RUqUnEvIilitiNSY1kbK0QT7vBVcUeAT3L6ONJN8XU/edit?tab=t.0#heading=h.kczu9qr0qzll), édition 2.2, mise à jour le 3 novembre 2026. Cette variante pédagogique ne reprend pas toutes les variantes commerciales du Mastermind.
 
 ### Étapes de conception
+
+**9 décembre 2026 — Correctif mobile et chargement CSS (version 1.2.0)** : adaptation CSS à 375 px, puis versionnement du lien CSS pour remplacer la copie ancienne encore chargée. Commits sources `07417a7` et `ac76aeb`, publications `f7f74b3` et `1029854`. Vérification locale avant publication, puis contrôle final réussi directement sur GitHub Pages ; résultats et limites dans « Vérifier ».
 
 **25 novembre 2026 — Ajustement du placement (version 1.1.0, commit `7647ce8`)** : déplacement du tableau d’indices à droite des pastilles par une modification limitée à `style.css`. Déploiement réussi et CSS publié vérifié par HTTP ; rendu visuel non contrôlé. Détails dans la rubrique « Vérifier ».
 
