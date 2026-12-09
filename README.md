@@ -6,20 +6,6 @@ Un jeu solo de déduction inspiré du Mastermind : retrouver une combinaison de 
 
 **Mise à jour du 9 décembre 2026 — correctif mobile vérifié sur GitHub Pages à 375 px :** aucun débordement après chargement du CSS versionné, tableau conservé à droite des pastilles. Les observations initiales ci-dessous sont conservées ; voir le bilan détaillé « Correctif mobile à 375 px et chargement du CSS » dans « Vérifier ».
 
-**Version 1.2.0 avec API 0.2 - 09 décembre 2026
-J'ai effectué des tests d'affichage du jeu dans le navigateur et en simulation sur différents formats d'écran après avoir demandé des modifications du CSS le 25 novembre 2026 (car je n'ai pas eu le temps de tester à ce moment-là). Je m'attendais à ce que les résultats des tentatives de jeu s'affichent comme suit : les 4 couleurs proposées, suivies d'un petit tableau indiquant les couleurs bien placées et les couleurs présentes mais mal placées, le tout sur une seule ligne.
-
-Affichage sur navigateur (écran 3:2)
-les résultats s'affichent sur une seule ligne, comme attendu
-
-Affichage sur iPhone 15 Pro Max (simulation Codex): 
-les résultats s'affichent sur une seule ligne, comme attendu
-
-Affichage sur iPhone SE (simulation Codex):
-L'affichage du jeu nécessite d'inclure un défilement horizontal, ce qui n'est pas optimal et pas ce qui est attendu. Des améliorations seraient nécessaires pour l'affichage sur cet appareil, même si on arrive à voir l'entièreté du jeu. C'est également le cas pour les simulations des appareils suivants :
-- Pixel 8
-- iPhone 15 Pro
-- Samsung Galaxy S24 Ultra
 
 **Version 1.2.0 avec API 0.2 — 25 novembre 2026.** [Ouvrir le jeu en mode test](https://severinemo.github.io/projet_code_secret_heg/?test=1). Le bilan 1.1 ci-dessous est conservé à titre historique.
 
@@ -157,6 +143,22 @@ Les tests d’interface exécutent le véritable `app.js` contre un DOM minimal 
 Le [déploiement final GitHub Pages](https://github.com/Severinemo/projet_code_secret_heg/actions/runs/48281111317) s’est terminé avec succès. Le contrôle navigateur ci-dessus a été effectué après ce déploiement ; il ne repose pas uniquement sur la disponibilité HTTP.
 
 **Limites :** le secret aléatoire étant caché, les valeurs 1/2 sont des observations, pas une vérification indépendante du calcul des indices. Aucun test sur téléphone physique, de partie complète, de l’API ou de nouvelle partie n’a été effectué dans ce contrôle final. Les suites Node.js n’ont pas été relancées pour ces corrections CSS et de lien HTML. Les bilans antérieurs restent historiques ; le résultat à 375 px ne valide pas tous les appareils cités plus haut.
+
+### Affichage sur différents formats d'écran - 09 décembre 2026
+**Version 1.2.0 avec API 0.2 
+J'ai effectué des tests d'affichage manuels du jeu dans le navigateur et en simulation sur différents formats d'écran après avoir demandé des modifications du CSS le 25 novembre 2026 (car je n'ai pas eu le temps de tester à ce moment-là). Je m'attendais à ce que les résultats des tentatives de jeu s'affichent comme suit : les 4 couleurs proposées, suivies d'un petit tableau indiquant les couleurs bien placées et les couleurs présentes mais mal placées, le tout sur une seule ligne.
+
+Affichage sur navigateur (écran 3:2)
+les résultats s'affichent sur une seule ligne, comme attendu
+
+Affichage sur iPhone 15 Pro Max (simulation Codex): 
+les résultats s'affichent sur une seule ligne, comme attendu
+
+Affichage sur iPhone SE (simulation Codex):
+L'affichage du jeu nécessite d'inclure un défilement horizontal, ce qui n'est pas optimal et pas ce qui est attendu. Des améliorations seraient nécessaires pour l'affichage sur cet appareil, même si on arrive à voir l'entièreté du jeu. C'est également le cas pour les simulations des appareils suivants :
+- Pixel 8
+- iPhone 15 Pro
+- Samsung Galaxy S24 Ultra
 
 ### Placement des indices à droite — 25 novembre 2026
 
