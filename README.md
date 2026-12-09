@@ -4,6 +4,21 @@ Un jeu solo de déduction inspiré du Mastermind : retrouver une combinaison de 
 
 ## État actuel
 
+**Version 1.2.0 avec API 0.2 - 09 décembre 2026
+J'ai effectué des tests d'affichage du jeu dans le navigateur et en simulation sur différents formats d'écran après avoir demandé des modifications du CSS le 25 novembre 2026 (car je n'ai pas eu le temps de tester à ce moment-là). Je m'attendais à ce que les résultats des tentatives de jeu s'affichent comme suit : les 4 couleurs proposées, suivies d'un petit tableau indiquant les couleurs bien placées et les couleurs présentes mais mal placées, le tout sur une seule ligne.
+
+Affichage sur navigateur (écran 3:2)
+les résultats s'affichent sur une seule ligne, comme attendu
+
+Affichage sur iPhone 15 Pro Max (simulation Codex): 
+les résultats s'affichent sur une seule ligne, comme attendu
+
+Affichage sur iPhone SE (simulation Codex):
+L'affichage du jeu nécessite d'inclure un défilement horizontal, ce qui n'est pas optimal et pas ce qui est attendu. Des améliorations seraient nécessaires pour l'affichage sur cet appareil, même si on arrive à voir l'entièreté du jeu. C'est également le cas pour les simulations des appareils suivants :
+- Pixel 8
+- iPhone 15 Pro
+- Samsung Galaxy S24 Ultra
+
 **Version 1.2.0 avec API 0.2 — 25 novembre 2026.** [Ouvrir le jeu en mode test](https://severinemo.github.io/projet_code_secret_heg/?test=1). Le bilan 1.1 ci-dessous est conservé à titre historique.
 
 **Version 1.1.0 — 25 novembre 2026.** Sources et tests disponibles dans ce dépôt ; publication via la branche `gh-pages`. Le résultat du déploiement est consultable dans [GitHub Actions](https://github.com/Severinemo/projet_code_secret_heg/actions).
