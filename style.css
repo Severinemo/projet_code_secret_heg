@@ -11,3 +11,17 @@
 
 /* Garder les indices à droite sans superposition sur les écrans étroits. */
 #history{overflow-x:auto}
+
+/* Mobile : garder couleurs et indices sur une ligne sans débordement. */
+@media(max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .panel{min-width:0}
+}
+@media(max-width:480px){
+  .panel{padding:12px}
+  .attempt{grid-template-columns:18px minmax(0,1fr) 104px;gap:6px;min-width:0}
+  .pegs{gap:4px}
+  .result th,.result td{padding:6px 2px}
+  .result th{font-size:11px}
+  .peg{font-size:10px}
+}
