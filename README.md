@@ -202,6 +202,12 @@ Sources PWA : [commit 16ccefa](https://github.com/Severinemo/projet_code_secret_
 
 Le guide public et la préparation du cache ont été contrôlés ; l’installation sur un téléphone ou ordinateur, l’affichage de l’icône système et le lancement depuis cette icône restent à vérifier par l’utilisateur. Les captures du rendu local et public sont conservées dans la conversation de préparation.
 
+### Retour d’installation sur téléphone — 15 décembre 2026
+
+**Version concernée : 1.3.0 (PWA).** Après les modifications décrites ci-dessus, l’utilisatrice confirme avoir installé l’application sur son téléphone : **le jeu s’affiche et fonctionne correctement**.
+
+Ce résultat provient d’un **test manuel rapporté par l’utilisatrice**, et non d’un nouveau test exécuté par Codex. Il complète les vérifications précédentes et confirme l’installation et le bon fonctionnement sur son téléphone. Le modèle du téléphone, le système et le navigateur n’ont pas été précisés ; ce retour ne confirme pas à lui seul le fonctionnement hors connexion ni l’installation sur ordinateur.
+
 ### Correctif mobile à 375 px et chargement du CSS — 9 décembre 2026
 
 **Version concernée : 1.2.0 avec API 0.2.** Le numéro de version n’a pas changé ; les commits ci-dessous identifient les corrections.
