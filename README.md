@@ -184,6 +184,24 @@ Contrôles de préparation sur Windows, avec Node.js et le navigateur intégré 
 
 L’essai aléatoire observé hors connexion ne valide pas indépendamment le calcul des indices, car le secret est caché. Les résultats à 375 px et 1280 px ne couvrent pas tous les appareils. L’installation système, le scan caméra et l’utilisation hors connexion sur un téléphone physique restent à vérifier.
 
+### Publication et contrôle final sur GitHub Pages — 15 décembre 2026
+
+Sources PWA : [commit 16ccefa](https://github.com/Severinemo/projet_code_secret_heg/commit/16ccefa2642d9c3567d8b11b2d9ce8a31c6b2257). Version effectivement déployée : [commit c687292](https://github.com/Severinemo/projet_code_secret_heg/commit/c687292027df971117581477fc972933f89ce65d), branche `gh-pages`. [Déploiement GitHub Actions réussi](https://github.com/Severinemo/projet_code_secret_heg/actions/runs/49588694066).
+
+**Test final effectué sur le site public GitHub Pages**, dans le navigateur intégré à Codex réglé à 375 × 812 px, à l’adresse [version 1.3.0 et guide](https://severinemo.github.io/projet_code_secret_heg/?v=1.3.0#installer).
+
+| Contrôle public | Résultat observé | Statut |
+| --- | --- | --- |
+| Mise en page après un essai | Fenêtre 375 px ; contenu et largeur disponible de la page : 360 px (barre verticale de 15 px) ; aucun débordement horizontal | Réussi |
+| Historique | Tableau à droite des quatre pastilles, sur la même ligne | Réussi |
+| Essai rouge–bleu–vert–jaune | Compteur 1/10 ; essai conservé ; message et tableau 1 bien placée / 2 mal placées | Réussi |
+| Guide d’installation | Rubrique Safari ouverte, étapes lisibles | Réussi |
+| Manifeste et QR | Lien vers `manifest.webmanifest` présent ; image QR chargée, largeur native 410 px | Réussi |
+| Préparation hors connexion | Message « Le jeu est prêt pour une prochaine ouverture hors connexion… » affiché après enregistrement et activation du service worker | Réussi |
+| Coupure réseau du site public et installation système | Non effectuées ; le test avec serveur arrêté concerne uniquement localhost | Non réalisé |
+
+Le guide public et la préparation du cache ont été contrôlés ; l’installation sur un téléphone ou ordinateur, l’affichage de l’icône système et le lancement depuis cette icône restent à vérifier par l’utilisateur. Les captures du rendu local et public sont conservées dans la conversation de préparation.
+
 ### Correctif mobile à 375 px et chargement du CSS — 9 décembre 2026
 
 **Version concernée : 1.2.0 avec API 0.2.** Le numéro de version n’a pas changé ; les commits ci-dessous identifient les corrections.
