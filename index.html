@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142c28"><title>Code secret — À vous de décoder</title><link rel="stylesheet" href="style.css?v=97c6cd98"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142c28"><title>Code secret — À vous de décoder</title><link rel="stylesheet" href="style.css?v=97c6cd98"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Code secret"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="pwa.css?v=1.3.0"></head>
 <body>
-<header><a class="brand" href="./">◈ CODE SECRET</a><span>LE JEU DE DÉDUCTION · V1.2</span></header>
+<header><a class="brand" href="./">◈ CODE SECRET</a><span>LE JEU DE DÉDUCTION · V1.3</span></header>
 <main>
 <section class="intro"><p class="eyebrow">QUATRE COULEURS. DIX CHANCES.</p><h1>À vous de<br><em>décoder.</em></h1><p>Observez les indices, affinez vos choix et trouvez la combinaison cachée.</p></section>
 <div class="layout">
@@ -24,5 +24,16 @@
 <li><strong>4 bien placées = gagné</strong>, même au dixième essai. Après dix essais sans réussite, la partie est perdue.</li>
 <li>La partie terminée, aucun nouvel essai n’est accepté. <strong>Nouvelle partie</strong> choisit un code et efface essais et indices.</li></ol>
 <div class="example"><strong>Un exemple</strong><p>Secret : rouge, bleu, vert, jaune.<br>Essai : rouge, vert, bleu, orange.</p><p>→ 1 bien placée · 2 mal placées</p></div>
-</aside></div></main><footer>Un peu de logique, une touche d’intuition. <span>Code secret · 2026</span></footer>
-<script type="module" src="app.js"></script></body></html>
+</aside></div><section class="panel install-panel" id="installer" aria-labelledby="install-title">
+<div><p class="eyebrow">VOTRE JEU, À PORTÉE DE MAIN</p><h2 id="install-title">Installer Code secret</h2>
+<p>Retrouvez le jeu avec son icône sur votre écran d’accueil ou votre ordinateur.</p>
+<button type="button" id="install-button" hidden>Installer Code secret</button>
+<p id="install-status" role="status">Suivez les étapes adaptées à votre appareil ci-dessous.</p>
+<details><summary>Android — Chrome ou Edge</summary><ol><li>Ouvrez cette page dans Chrome ou Edge, hors du navigateur intégré d’une messagerie.</li><li>Utilisez le bouton « Installer Code secret » s’il apparaît, ou le menu du navigateur : « Installer l’application » / « Ajouter à l’écran d’accueil ».</li><li>Confirmez l’installation.</li></ol></details>
+<details><summary>iPhone / iPad — Safari</summary><ol><li>Ouvrez cette page dans Safari.</li><li>Touchez Partager, puis « Sur l’écran d’accueil » (ou « Ajouter à l’écran d’accueil »).</li><li>Activez « Ouvrir comme app web » si cette option est proposée, puis touchez Ajouter.</li></ol></details>
+<details><summary>Ordinateur — Chrome, Edge ou Safari</summary><p>Dans Chrome ou Edge, utilisez le bouton d’installation du jeu, l’icône d’installation dans la barre d’adresse ou l’option Installer du menu. Sur Mac avec Safari compatible, choisissez Fichier → Ajouter au Dock. Si votre navigateur ne propose pas l’installation, le jeu reste accessible dans son onglet.</p></details>
+<p id="offline-status" role="status">Ouvrez le jeu une première fois avec Internet pour préparer son accès hors connexion.</p>
+<p class="install-note">Une nouvelle partie commence à chaque ouverture ou rechargement. L’installation ne sauvegarde pas vos essais. Les intitulés des menus peuvent varier selon le navigateur.</p></div>
+<figure class="install-qr"><img src="assets/qr-code-secret.png" width="270" height="270" alt="QR code pour ouvrir Code secret et son guide d’installation"><figcaption>Scannez avec l’appareil photo du téléphone.<br><a href="https://severinemo.github.io/projet_code_secret_heg/#installer">Ouvrir le guide d’installation</a><br><a href="assets/qr-code-secret.png" download="code-secret-qr.png">Télécharger le QR code</a></figcaption></figure>
+</section></main><footer>Un peu de logique, une touche d’intuition. <span>Code secret · 2026</span></footer>
+<script type="module" src="app.js"></script><script type="module" src="pwa.js?v=1.3.0"></script></body></html>

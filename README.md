@@ -4,6 +4,11 @@ Un jeu solo de déduction inspiré du Mastermind : retrouver une combinaison de 
 
 ## État actuel
 
+**Version 1.3.0 — 15 décembre 2026 :** ajout de la préparation PWA, des icônes personnalisées, du guide d’installation et du QR code. Les règles et l’API 0.2 sont conservées. Voir « Installer l’application » et le bilan PWA pour les contrôles et les limites.
+
+**Mise à jour du 9 décembre 2026 — correctif mobile vérifié sur GitHub Pages à 375 px :** aucun débordement après chargement du CSS versionné, tableau conservé à droite des pastilles. Les observations initiales ci-dessous sont conservées ; voir le bilan détaillé « Correctif mobile à 375 px et chargement du CSS » dans « Vérifier ».
+
+
 **Version 1.2.0 avec API 0.2 — 25 novembre 2026.** [Ouvrir le jeu en mode test](https://severinemo.github.io/projet_code_secret_heg/?test=1). Le bilan 1.1 ci-dessous est conservé à titre historique.
 
 **Version 1.1.0 — 25 novembre 2026.** Sources et tests disponibles dans ce dépôt ; publication via la branche `gh-pages`. Le résultat du déploiement est consultable dans [GitHub Actions](https://github.com/Severinemo/projet_code_secret_heg/actions).
@@ -32,6 +37,50 @@ Les indices indiquent :
 Chaque occurrence ne compte qu’une fois, en donnant la priorité aux couleurs bien placées. Les indices ne révèlent pas les positions concernées.
 
 Une proposition incomplète ou contenant une couleur non autorisée est refusée sans utiliser d’essai. Quatre couleurs bien placées donnent la victoire, même au dixième essai. Après la fin de partie, aucune nouvelle proposition ne peut modifier le résultat.
+
+## Installer l’application — version 1.3.0
+
+Nom complet : **Code secret en couleurs** ; nom court : **Code secret**. L’icône personnalisée reprend quatre pastilles colorées sur fond vert sombre. L’API reste en version **0.2** et les règles ne changent pas.
+
+[Ouvrir le jeu et son guide d’installation](https://severinemo.github.io/projet_code_secret_heg/#installer).
+
+![QR code : ouvrir Code secret et le guide d’installation](assets/qr-code-secret.png)
+
+[Télécharger le QR code PNG](assets/qr-code-secret.png) · [Version SVG pour impression](assets/qr-code-secret.svg)
+
+Le QR code encode exactement `https://severinemo.github.io/projet_code_secret_heg/#installer`, sans service de redirection ni suivi. Le scanner avec l’appareil photo du téléphone ouvre le site public et sa rubrique d’aide. Le QR code n’installe rien automatiquement.
+
+1. Ouvrir le site avec une connexion Internet, dans un navigateur habituel plutôt que dans celui d’une messagerie.
+2. **Android (Chrome ou Edge)** : utiliser « Installer Code secret » si le bouton apparaît, sinon l’option d’installation ou d’ajout à l’écran d’accueil du menu du navigateur.
+3. **iPhone/iPad (Safari)** : Partager → Sur l’écran d’accueil / Ajouter à l’écran d’accueil ; activer « Ouvrir comme app web » si proposé, puis Ajouter.
+4. **Ordinateur (Chrome ou Edge)** : bouton du jeu, icône d’installation dans la barre d’adresse ou menu d’installation. **Safari sur Mac compatible** : Fichier → Ajouter au Dock.
+5. Confirmer dans le navigateur, puis ouvrir l’icône Code secret.
+
+L’apparition du bouton dépend du navigateur. Sans proposition d’installation, les instructions restent visibles et le jeu fonctionne dans un onglet. L’installation finale appartient à l’utilisateur.
+
+### Hors connexion et mises à jour
+
+Attendre le message « Le jeu est prêt pour une prochaine ouverture hors connexion… ». Les fichiers du jeu, les règles, le guide et le QR code sont alors précachés sur cet appareil. Une première visite hors connexion ne suffit pas ; effacer les données du site supprime aussi le cache. **La partie n’est pas sauvegardée** : une ouverture ou un rechargement commence une nouvelle partie.
+
+Le service worker est limité au dossier du projet. Son cache possède un nom propre à ce projet et à sa version ; il ne supprime pas les caches des autres sites. Les fichiers précachés sont servis ensemble pour une version donnée. Une mise à jour téléchargée attend la fermeture de toutes les fenêtres du jeu ; rouvrir ensuite avec Internet. Aucun rechargement forcé n’interrompt une partie.
+
+Pour une future publication modifiant un fichier précaché, changer `RELEASE` dans `sw.js`, mettre à jour la liste `ASSETS` si nécessaire et les identifiants d’URL CSS/JS concernés. Tester sous HTTPS ou sur localhost ; une ouverture directe avec `file://` ne permet pas ce fonctionnement.
+
+### Fichiers PWA
+
+| Fichier | Rôle |
+| --- | --- |
+| `manifest.webmanifest` | Identité, nom, icônes, ouverture en fenêtre autonome et périmètre relatif compatible avec GitHub Pages. |
+| `assets/icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | Icônes personnalisées, dont format Apple 180 px et variante pour découpe Android. |
+| `pwa.js`, `pwa.css` | Bouton conditionnel, messages et présentation du guide, séparés du moteur. |
+| `sw.js` | Précache des ressources, accès hors connexion et gestion des versions. |
+| `assets/qr-code-secret.png`, `assets/qr-code-secret.svg` | QR code statique vers le guide public. |
+| `pwa.test.js` | Contrôles du manifeste, des icônes, du service worker et des états du bouton. |
+| `generate-assets.py`, `requirements-assets.txt` | Génération reproductible et relecture du QR code ; outils de développement uniquement. |
+
+Pour régénérer les images : installer les dépendances avec `python -m pip install -r requirements-assets.txt`, puis lancer `python generate-assets.py`. Aucun de ces paquets n’est nécessaire pour jouer. Les tests JavaScript se lancent avec `npm test` ou séparément avec `node engine.test.js`, `node api.test.js`, `node app.test.js` et `node pwa.test.js`.
+
+Références consultées : [installation PWA — MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), [installation dans Safari sur iPhone — Apple](https://support.apple.com/fr-fr/guide/iphone/iphea86e5236/ios).
 
 ## Exemple d’utilisation
 
@@ -113,6 +162,70 @@ Les tests d’interface exécutent le véritable `app.js` contre un DOM minimal 
 - `README.md` : contrat, utilisation, résultats et limites.
 
 ## Vérifier
+
+### Préparation PWA — 15 décembre 2026 — version 1.3.0 / API 0.2
+
+Contrôles de préparation sur Windows, avec Node.js et le navigateur intégré à Codex. Les interactions navigateur ci-dessous ont été réalisées sur la copie locale servie en HTTP sur localhost. Les suites historiques utilisent toujours une interface simulée ; elles ne sont pas assimilées à une installation native.
+
+| Contrôle | Attendu | Observé | Statut |
+| --- | --- | --- | --- |
+| Moteur, API et interface simulée | Aucun changement de comportement | 15 vérifications moteur, 16 scénarios API et 10 scénarios d’interface réussis | Réussi |
+| `node pwa.test.js` | Manifeste cohérent, fichiers et icônes présents | Noms/portée/démarrage, liens et dimensions PNG 192/512 contrôlés | Réussi |
+| Service worker simulé | Précache complet, échec si ressource absente, nettoyage limité au projet, maintien des paramètres de navigation | 15 ressources vérifiées ; refus d’installation simulé ; anciens caches du projet seuls supprimés ; test=1 et repli réseau contrôlés | Réussi |
+| Bouton simulé | Proposition conditionnelle, gestion de l’annulation et des erreurs | Proposition, annulation, événement d’installation, mode autonome et erreur d’enregistrement gérés | Réussi |
+| Syntaxe `sw.js` et `pwa.js` | JavaScript valide | `node --check` sans erreur | Réussi |
+| QR code généré | Adresse publique du guide exacte | Décodage indépendant ZXing : URL attendue, aussi après réduction à 270 et 240 px | Réussi |
+| Navigateur local à 375 × 812 px | Aucun débordement ; indices à droite ; guide et QR visibles | 360 px de contenu pour 360 px disponibles ; tableau à droite sur la même ligne ; image chargée ; rubrique Safari ouverte | Réussi |
+| Navigateur local à 1280 × 900 px | Présentation ordinateur sans débordement | 1265 px de contenu pour 1265 px disponibles ; guide et QR affichés | Réussi |
+| Hors connexion local | Rechargement et essai possibles sans serveur | Serveur arrêté après préparation du cache ; page rechargée, compteur revenu à 0 ; essai rouge–bleu–vert–jaune accepté, compteur 1/10, indices observés 3/0 | Réussi |
+| Installation réelle sur écran d’accueil / Dock | Nom, icône et lancement autonome | Non exécutée sur iPhone, Android ou système de bureau | Non réalisé |
+| Mise à jour entre deux versions installées | Activation après fermeture des fenêtres, sans perte imposée en cours de partie | Stratégie contrôlée en simulation ; cycle complet sur appareil non exécuté | Non réalisé |
+| Scan par un téléphone physique | Ouverture du site et du guide | QR décodé logiciellement ; caméra physique non utilisée | Non réalisé |
+
+L’essai aléatoire observé hors connexion ne valide pas indépendamment le calcul des indices, car le secret est caché. Les résultats à 375 px et 1280 px ne couvrent pas tous les appareils. L’installation système, le scan caméra et l’utilisation hors connexion sur un téléphone physique restent à vérifier.
+
+### Correctif mobile à 375 px et chargement du CSS — 9 décembre 2026
+
+**Version concernée : 1.2.0 avec API 0.2.** Le numéro de version n’a pas changé ; les commits ci-dessous identifient les corrections.
+
+| Correction | Commit des sources (`main`) | Commit publié (`gh-pages`) |
+| --- | --- | --- |
+| Suppression du débordement mobile dans `style.css` : colonne adaptable, espacements et tableau plus compacts sur petit écran ; pastilles de 36 px conservées, indices à droite | [07417a7](https://github.com/Severinemo/projet_code_secret_heg/commit/07417a7b1f5f755a3574347abfdae37f296d57a8) | [f7f74b3](https://github.com/Severinemo/projet_code_secret_heg/commit/f7f74b308e45852e4aa0f52002b981449cbda325) |
+| Renouvellement du chargement CSS : seul le lien dans `index.html` devient `style.css?v=97c6cd98` | [ac76aeb](https://github.com/Severinemo/projet_code_secret_heg/commit/ac76aebc9f018c4e00d3f40a8c13f1f3fe160bea) | [1029854](https://github.com/Severinemo/projet_code_secret_heg/commit/102985428fd1caf8153c38b0c4f3a05db448904e) |
+
+**Diagnostic :** après le premier déploiement, le nouveau CSS était disponible par HTTP, mais la feuille réellement appliquée dans le navigateur ne contenait pas les nouvelles règles mobiles. Le panneau gardait 20 px de marge intérieure au lieu de 12 px. Les actualisations tentées n’avaient pas renouvelé cette copie. Ajouter un paramètre à l’URL du jeu ne changeait pas l’URL de sa feuille CSS. Le lien CSS versionné a permis de charger le correctif. Le niveau exact de cache responsable (navigateur ou intermédiaire) n’a pas été isolé.
+
+**Méthode :** interactions automatisées dans le navigateur intégré à Codex, rendu réel et mesures du DOM, fenêtre réglée à **375 × 812 px**. Ce contrôle utilise une largeur mobile simulée, pas un smartphone physique ni le DOM minimal des tests Node.js. **Le test final a été réalisé directement sur GitHub Pages**, en mode normal, à [cette adresse](https://severinemo.github.io/projet_code_secret_heg/?v=1029854), après le déploiement du commit `1029854`.
+
+| Contrôle | Résultat attendu | Résultat observé | Statut |
+| --- | --- | --- | --- |
+| Avant correction | Aucun débordement à 375 px | Largeur du contenu : 404 px ; bord droit partiellement coupé | Échoué |
+| Vérification locale du correctif CSS, avant publication | Deux essais conservés, tableaux à droite, aucun débordement | Deux essais joués ; contenu de page 360 px pour 360 px disponibles ; historique 295 px de contenu pour 295 px disponibles ; tableaux sur la même ligne à droite | Réussi |
+| Premiers contrôles sur GitHub Pages après correction CSS | Nouveau style chargé et aucun débordement | Ancienne feuille encore appliquée, marge intérieure 20 px et contenu 404 px | Échoué |
+| Chargement final sur GitHub Pages après versionnement du lien | Nouvelle feuille appliquée | URL CSS avec `?v=97c6cd98` ; marge intérieure calculée : 12 px | Réussi |
+| Débordement final à 375 px, après un essai | Contenu ne dépassant pas la largeur disponible | `innerWidth = 375` ; `clientWidth = scrollWidth = 360` pour la page (15 px occupés par la barre verticale) ; historique : `clientWidth = scrollWidth = 295` | Réussi |
+| Placement final du tableau | À droite des quatre pastilles, sur la même ligne, sans chevauchement | Mesures des rectangles : tableau à droite et même ligne ; bord droit vers 328 px, dans la largeur disponible ; capture contrôlée | Réussi |
+| Essai final rouge → bleu → vert → jaune | Validation, compteur et historique mis à jour ; saisie vidée | Compteur 1/10 ; essai 01 conservé dans cet ordre ; message et tableau : 1 bien placée, 2 mal placées ; quatre sélecteurs revenus à « Choisir… » | Réussi |
+
+Le [déploiement final GitHub Pages](https://github.com/Severinemo/projet_code_secret_heg/actions/runs/48281111317) s’est terminé avec succès. Le contrôle navigateur ci-dessus a été effectué après ce déploiement ; il ne repose pas uniquement sur la disponibilité HTTP.
+
+**Limites :** le secret aléatoire étant caché, les valeurs 1/2 sont des observations, pas une vérification indépendante du calcul des indices. Aucun test sur téléphone physique, de partie complète, de l’API ou de nouvelle partie n’a été effectué dans ce contrôle final. Les suites Node.js n’ont pas été relancées pour ces corrections CSS et de lien HTML. Les bilans antérieurs restent historiques ; le résultat à 375 px ne valide pas tous les appareils cités plus haut.
+
+### Affichage sur différents formats d'écran - 09 décembre 2026
+**Version 1.2.0 avec API 0.2 
+J'ai effectué des tests d'affichage manuels du jeu dans le navigateur et en simulation sur différents formats d'écran après avoir demandé des modifications du CSS le 25 novembre 2026 (car je n'ai pas eu le temps de tester à ce moment-là). Je m'attendais à ce que les résultats des tentatives de jeu s'affichent comme suit : les 4 couleurs proposées, suivies d'un petit tableau indiquant les couleurs bien placées et les couleurs présentes mais mal placées, le tout sur une seule ligne.
+
+Affichage sur navigateur (écran 3:2)
+les résultats s'affichent sur une seule ligne, comme attendu
+
+Affichage sur iPhone 15 Pro Max (simulation Codex): 
+les résultats s'affichent sur une seule ligne, comme attendu
+
+Affichage sur iPhone SE (simulation Codex):
+L'affichage du jeu nécessite d'inclure un défilement horizontal, ce qui n'est pas optimal et pas ce qui est attendu. Des améliorations seraient nécessaires pour l'affichage sur cet appareil, même si on arrive à voir l'entièreté du jeu. C'est également le cas pour les simulations des appareils suivants :
+- Pixel 8
+- iPhone 15 Pro
+- Samsung Galaxy S24 Ultra
 
 ### Placement des indices à droite — 25 novembre 2026
 
@@ -252,6 +365,10 @@ Le code est conservé dans le [dépôt GitHub](https://github.com/Severinemo/pro
 Les règles proviennent de l’annexe **« Règles communes »**, référence `code-couleurs-1.0`, du document [Projet — Code secret en couleurs, inspiré du Mastermind](https://docs.google.com/document/d/17RUqUnEvIilitiNSY1kbK0QT7vBVcUeAT3L6ONJN8XU/edit?tab=t.0#heading=h.kczu9qr0qzll), édition 2.2, mise à jour le 3 novembre 2026. Cette variante pédagogique ne reprend pas toutes les variantes commerciales du Mastermind.
 
 ### Étapes de conception
+
+**15 décembre 2026 — Version 1.3.0 (PWA)** : ajout du manifeste, des icônes, du guide et du bouton conditionnel, du QR code et du cache hors connexion. Moteur et API conservés. Contenu prévu du README annoncé avant sa modification ; contrôles et limites consignés dans le bilan PWA.
+
+**9 décembre 2026 — Correctif mobile et chargement CSS (version 1.2.0)** : adaptation CSS à 375 px, puis versionnement du lien CSS pour remplacer la copie ancienne encore chargée. Commits sources `07417a7` et `ac76aeb`, publications `f7f74b3` et `1029854`. Vérification locale avant publication, puis contrôle final réussi directement sur GitHub Pages ; résultats et limites dans « Vérifier ».
 
 **25 novembre 2026 — Ajustement du placement (version 1.1.0, commit `7647ce8`)** : déplacement du tableau d’indices à droite des pastilles par une modification limitée à `style.css`. Déploiement réussi et CSS publié vérifié par HTTP ; rendu visuel non contrôlé. Détails dans la rubrique « Vérifier ».
 
