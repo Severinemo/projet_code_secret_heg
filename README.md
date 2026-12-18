@@ -10,8 +10,8 @@ Jeu solo de déduction : retrouver quatre couleurs dans le bon ordre en dix essa
 - Disponible : sélection des couleurs, indices, historique, règles, victoire/défaite et nouvelle partie.
 - Installation avec nom et icône personnalisés ; jeu hors connexion après préparation du cache.
 - Affichage à 375 px vérifié sur GitHub Pages ; installation et fonctionnement sur téléphone confirmés par l’utilisatrice.
-- Le 18 décembre 2026 : 45 scénarios API réussis sur 45 ; contrôles d’interface et essai tactile sur iPhone consignés.
-- Limites : aucune sauvegarde de partie ; hors connexion sur téléphone physique et cycle complet de mise à jour installée restent à vérifier.
+- Réexécution du 18 décembre 2026 — version 1.3.0, commit [`c687292`](https://github.com/Severinemo/projet_code_secret_heg/tree/c687292027df971117581477fc972933f89ce65d) : quatre suites Node réussies ; 45 scénarios API / 483 contrôles et 16 parcours navigateur réussis sur GitHub Pages, dont le hors connexion.
+- Limites : aucune sauvegarde de partie ; installation native non réexécutée, hors connexion sur téléphone physique et mise à jour installée à vérifier. Safari/Firefox, tactile natif, QR et accessibilité : détails des contrôles restants dans [TESTS.md](TESTS.md).
 - Les résultats concernent les configurations testées, sans garantir tous les appareils et navigateurs.
 
 ## Jouer
@@ -116,7 +116,7 @@ Chaque lien ouvre les fichiers à ce commit précis ; l’identifiant complet fi
 Le numéro de version n’a pas changé à chaque correction : utiliser le commit pour identifier exactement une publication.
 Ces liens consultent les sources historiques ; l’adresse du jeu ouvre la version actuellement déployée.
 Les commits des sources sur `main` peuvent différer de ceux de publication sur `gh-pages` ; leur correspondance est conservée dans [TESTS.md](TESTS.md).
-**18 décembre 2026 :** testeur API publié, 45 scénarios réussis et contrôles d’interface, dont un essai tactile sur iPhone ; bilan dans [TESTS.md](TESTS.md).
+**18 décembre 2026 :** réexécution sur la version 1.3.0 / `c687292` ; résultats, détail « 1 essai(s) » et contrôles restants dans [TESTS.md](TESTS.md). Les essais précédents, dont le retour sur iPhone physique, sont conservés.
 
 ## Aide et contribution
 

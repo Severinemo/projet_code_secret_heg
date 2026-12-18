@@ -15,13 +15,56 @@ Les versions, commits, liens vers les rapports et résultats sont conservés ; l
 
 ## Repères
 
-- Dernier bilan : 18 décembre 2026, API et interface sur GitHub Pages.
+- Dernier bilan : réexécution du 18 décembre 2026, version 1.3.0 / commit `c687292`, suites Node, API, interface et hors connexion sur GitHub Pages.
 - 15 décembre : préparation et publication PWA, puis retour d’installation sur téléphone.
 - 9 décembre : affichage multi-écrans, correction mobile et chargement CSS.
 - 25 novembre : versions 1.1 et 1.2, interface simulée et API.
 - 18 novembre : version 1.0 et premiers contrôles.
 
 ## Vérifier
+
+### Réexécution complète disponible — 18 décembre 2026 — version 1.3.0
+
+**Jeu 1.3.0 · API 0.2 · commit testé : [c687292027df971117581477fc972933f89ce65d](https://github.com/Severinemo/projet_code_secret_heg/tree/c687292027df971117581477fc972933f89ce65d), branche `gh-pages`.**
+Les 26 fichiers téléchargés depuis GitHub Pages correspondent exactement aux empreintes Git de ce commit, sans écart.
+Les suites Node ont été exécutées sur cette copie temporaire ; les parcours navigateur ont été exécutés directement sur [GitHub Pages](https://severinemo.github.io/projet_code_secret_heg/), avec des contextes neufs.
+Environnement : Windows, Node.js 24.24.0, Chrome 158.0.8127.108 sans fenêtre et Playwright Core 1.57.0.
+Ce bilan complète les exécutions précédentes du même jour ; il ne les remplace pas.
+
+| Contrôle | Type / environnement | Attendu | Observé | Statut |
+| --- | --- | --- | --- | --- |
+| `node engine.test.js` | Automatisé, copie publiée | Calcul des indices et règles du moteur conformes | 15 vérifications réussies | Réussi |
+| `node api.test.js` | Automatisé, copie publiée | Contrat, refus, copies indépendantes et cycle de partie conformes | 16 scénarios réussis | Réussi |
+| `node app.test.js` | Automatisé, DOM simulé | Saisie, historique, fins de partie et synchronisation conformes | 10 scénarios réussis | Réussi |
+| `node pwa.test.js` | Automatisé, simulations | Manifeste, icônes, précache, périmètre et événements d’installation conformes | Dimensions PNG et liens conformes ; 15 ressources du précache contrôlées ; échec d’installation, nettoyage ciblé, repli réseau, annulation et erreurs gérés | Réussi |
+| `node --check sw.js` et `node --check pwa.js` | Automatisé, copie publiée | Aucune erreur de syntaxe | Les deux contrôles terminent sans erreur | Réussi |
+| Testeur API publié | Automatisé, GitHub Pages | Tous les scénarios et comparaisons conformes | 45 scénarios et 483 contrôles réussis ; aucun écart | Réussi |
+| C01 — Démarrage et rechargement | Automatisé, Chrome | API réservée au mode test ; rechargement sans partie sauvegardée | API absente en mode normal ; mode test à `not-started`, validation désactivée ; historique vide après rechargement | Réussi |
+| C02 — 0, 1, 2 ou 3 couleurs | Automatisé, Chrome | Refus sans consommation ni effacement de la saisie ou de l’historique | 8 cas réussis, avant et après un essai ; message « Veuillez sélectionner 4 couleurs avant de valider l’essai. » ; choix et historique conservés ; focus sur la première position vide | Réussi |
+| C03 — 4 couleurs et exemple du README | Automatisé, Chrome | Secret rouge–bleu–vert–jaune, essai rouge–vert–bleu–orange : indices 1/2 et remise à zéro | Un essai ajouté avec 1 bien placée et 2 mal placées ; les quatre sélecteurs sont vides | Réussi |
+| C04 — Répétitions | Automatisé, Chrome | Compter chaque occurrence une seule fois | Pour le secret rouge–rouge–bleu–vert : quatre rouges → 2/0 ; vert–bleu–rouge–rouge → 0/4 ; quatre violets → 0/0 | Réussi |
+| C05 — API et écran | Automatisé, Chrome | Refuser une couleur interdite et partager la même partie | `rose` refusé avec `invalid-color`, compteur à zéro ; essais API et interface concordants dans l’ordre, le compteur et les indices | Réussi |
+| C06–C08 — Fin de partie et redémarrage | Automatisé, Chrome | Victoire aux essais 1 et 10 ; défaite au dixième ; blocage et remise à zéro | Trois parcours réussis ; refus incomplet au neuvième sans consommation ; commandes désactivées après la fin ; `game-finished` sans changement d’historique ; nouvelle partie jouable et vide | Réussi |
+| C09 — Clavier | Automatisé, Chrome | Saisir et valider sans souris | Tab, flèches et Entrée enregistrent un essai en mode normal et en mode test | Réussi |
+| C10 — Affichage et toucher émulé | Automatisé, Chrome | Aucun débordement ; indices à droite sur la même ligne ; validation et redémarrage utilisables | À 320, 375, 390 et 1 280 px : largeur défilable égale à la largeur disponible ; aucun débordement de l’historique ; tableau à droite ; actions tactiles émulées réussies ; règles, guide Safari et QR accessibles | Réussi |
+| C11 — Hors connexion public | Automatisé, Chrome / réseau désactivé | Recharger et jouer après préparation du cache | Réponse 200 servie par le service worker ; compteur remis à zéro puis à 1/10 après un nouvel essai | Réussi |
+
+**Bilan :** les quatre suites Node et les contrôles de syntaxe réussissent ; 16 parcours navigateur réussissent, en complément du testeur API de 45 scénarios. Aucune erreur JavaScript n’a été capturée et aucun échec fonctionnel n’a été détecté dans ce périmètre.
+À 375 px, la page mesure 375 px de largeur disponible et défilable ; l’historique mesure 309 px dans les deux cas. La capture a aussi été examinée visuellement.
+**Détail de rédaction toujours observé :** la victoire au premier essai affiche « 1 essai(s) ». Aucun correctif n’a été appliqué.
+
+#### Contrôles restant à faire ou non réexécutés
+
+- Installation native, icône et lancement autonome sur téléphone et ordinateur : non réexécutés ; le retour historique de l’utilisatrice reste conservé ci-dessous.
+- Hors connexion sur téléphone physique et cycle complet de mise à jour entre deux versions installées : non réalisés dans cette réexécution.
+- Sélecteur tactile natif sur téléphone, Safari et Firefox : non réexécutés ; le toucher Chrome émulé ne remplace pas ces contrôles.
+- Scan du QR avec une caméra : non réalisé. Décodage logiciel du QR non relancé : dépendances Python nécessaires absentes (`PIL` manquant dans Python 3.11.5).
+- Accessibilité au-delà du parcours clavier : audit non réalisé.
+- Tests du testeur lui-même avec erreurs volontairement injectées : non réexécutés.
+- `npm test` non lancé, npm étant indisponible ; les quatre commandes Node qu’il regroupe ont été exécutées directement et ont réussi.
+
+Les rapports JSON et la capture de cette réexécution sont restés dans le dossier temporaire local ; ils ne sont pas publiés avec ce bilan. Les liens vers les rapports précédents ci-dessous désignent bien les exécutions précédentes.
+Aucun fichier du jeu n’a été modifié ni redéployé pendant ces vérifications.
 
 [Rapport de test Playwright du 18 décembre 2026](testeur-api/rapport-playwright-2026-12-18.md) · scénarios, résultats attendus et observés, et captures d’écran.
 
