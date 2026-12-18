@@ -171,6 +171,8 @@ Le testeur de l’API 0.2 a été exécuté sur le jeu publié dans Chrome 158 a
 
 **Nouvelle exécution avec le script publié — 18 décembre 2026.** Le [script de `testeur-api/`](testeur-api/testeur-code-secret.js) a été récupéré directement depuis GitHub et exécuté avec `await testerCodeSecret()` dans un profil Chrome neuf, sur le jeu publié. **45 tests réussis sur 45, aucun écart.** Le script a ajouté `test=1`, attendu l’API et enregistré le rapport dans `window.rapportsCodeSecret`. Chaque contrôle du rapport contient le résultat attendu et le résultat obtenu.
 
+[Rapport détaillé du 18 décembre 2026](testeur-api/rapport-api-2026-12-18.md) · une réexécution a confirmé les **45 réussites sur 45, sans écart**, et conservé l’attendu et l’obtenu pour les 483 contrôles.
+
 | Contrôle d’interface | Résultat observé |
 | --- | --- |
 | De l’API vers l’écran | Dès le retour de l’appel, le compteur, l’ordre des couleurs et les indices concordent. Les messages de victoire et de défaite s’affichent. |

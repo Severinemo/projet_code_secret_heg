@@ -22,6 +22,8 @@ Pour une autre origine, ouvrir le jeu dans un onglet et relancer le script dans 
 
 Le script affiche un bilan par URL et un détail dépliable pour chaque test. Pour chaque contrôle, le rapport contient le résultat attendu, le résultat obtenu et, en cas d’écart, le chemin du champ concerné. Tous les rapports de la dernière exécution sont accessibles dans `window.rapportsCodeSecret`. Pour récupérer leur représentation JSON, exécuter `JSON.stringify(window.rapportsCodeSecret, null, 2)` dans la console.
 
+[Rapport détaillé du 18 décembre 2026](rapport-api-2026-12-18.md) · 45 scénarios réussis, avec l’attendu et l’obtenu pour chaque contrôle.
+
 ## Couverture et état des vérifications
 
 | Groupe | Attendu de référence |
