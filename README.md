@@ -165,6 +165,8 @@ Les tests d’interface exécutent le véritable `app.js` contre un DOM minimal 
 
 ## Vérifier
 
+[Rapport de test Playwright du 18 décembre 2026](testeur-api/rapport-playwright-2026-12-18.md) · scénarios, résultats attendus et observés, et captures d’écran.
+
 ### Bilan sur GitHub Pages — 18 décembre 2026
 
 Le testeur de l’API 0.2 a été exécuté sur le jeu publié dans Chrome 158 avec un profil neuf. **45 scénarios API réussis sur 45, aucun échec ni écart.** L’API est disponible avec `test=1` et absente en mode normal. Les scénarios couvrent les quatre fonctions, les codes de refus, les indices T01 à T09, les fins de partie et les redémarrages.
