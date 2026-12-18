@@ -169,6 +169,8 @@ Les tests d’interface exécutent le véritable `app.js` contre un DOM minimal 
 
 Le testeur de l’API 0.2 a été exécuté sur le jeu publié dans Chrome 158 avec un profil neuf. **45 scénarios API réussis sur 45, aucun échec ni écart.** L’API est disponible avec `test=1` et absente en mode normal. Les scénarios couvrent les quatre fonctions, les codes de refus, les indices T01 à T09, les fins de partie et les redémarrages.
 
+**Nouvelle exécution avec le script publié — 18 décembre 2026.** Le [script de `testeur-api/`](testeur-api/testeur-code-secret.js) a été récupéré directement depuis GitHub et exécuté avec `await testerCodeSecret()` dans un profil Chrome neuf, sur le jeu publié. **45 tests réussis sur 45, aucun écart.** Le script a ajouté `test=1`, attendu l’API et enregistré le rapport dans `window.rapportsCodeSecret`. Chaque contrôle du rapport contient le résultat attendu et le résultat obtenu.
+
 | Contrôle d’interface | Résultat observé |
 | --- | --- |
 | De l’API vers l’écran | Dès le retour de l’appel, le compteur, l’ordre des couleurs et les indices concordent. Les messages de victoire et de défaite s’affichent. |
