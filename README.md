@@ -4,6 +4,8 @@ Un jeu solo de déduction inspiré du Mastermind : retrouver une combinaison de 
 
 ## État actuel
 
+**Contrôle du 18 décembre 2026.** Le [dossier du testeur](testeur-api/) contient le script, son mode d’emploi et le bilan détaillé de la version publiée.
+
 **Version 1.3.0 — 15 décembre 2026 :** ajout de la préparation PWA, des icônes personnalisées, du guide d’installation et du QR code. Les règles et l’API 0.2 sont conservées. Voir « Installer l’application » et le bilan PWA pour les contrôles et les limites.
 
 **Mise à jour du 9 décembre 2026 — correctif mobile vérifié sur GitHub Pages à 375 px :** aucun débordement après chargement du CSS versionné, tableau conservé à droite des pastilles. Les observations initiales ci-dessous sont conservées ; voir le bilan détaillé « Correctif mobile à 375 px et chargement du CSS » dans « Vérifier ».
@@ -162,6 +164,22 @@ Les tests d’interface exécutent le véritable `app.js` contre un DOM minimal 
 - `README.md` : contrat, utilisation, résultats et limites.
 
 ## Vérifier
+
+### Bilan sur GitHub Pages — 18 décembre 2026
+
+Le testeur de l’API 0.2 a été exécuté sur le jeu publié dans Chrome 158 avec un profil neuf. **45 scénarios API réussis sur 45, aucun échec ni écart.** L’API est disponible avec `test=1` et absente en mode normal. Les scénarios couvrent les quatre fonctions, les codes de refus, les indices T01 à T09, les fins de partie et les redémarrages.
+
+| Contrôle d’interface | Résultat observé |
+| --- | --- |
+| De l’API vers l’écran | Dès le retour de l’appel, le compteur, l’ordre des couleurs et les indices concordent. Les messages de victoire et de défaite s’affichent. |
+| De l’écran vers l’API | Une couleur modifiée au clavier est bien enregistrée. L’écran et `getState()` indiquent le même essai et les indices `1/2`. |
+| Refus et fin de partie | Une proposition incomplète affiche une explication sans consommer d’essai. Après victoire ou défaite, le bouton de validation est désactivé et la partie reste inchangée. |
+| Nouvelle partie | Le bouton réinitialise les sélecteurs, le compteur, l’historique et les indices à l’écran et dans l’API. |
+| Clavier et tactile | Tab, les flèches et Entrée permettent de saisir et valider. Sur iPhone physique, la modification d’une couleur au doigt, la validation et la lecture de l’historique ont réussi. |
+
+**Essai sur iPhone 14 Pro, iOS 27.0.1, Ecosia 12.7.1.** Après modification d’une couleur au doigt, le compteur affichait `1/10`. L’historique a repris **rouge – rouge – rouge – rouge** et affiché **0 bien placée / 0 mal placée**, sans défilement horizontal. Ces indices sont ceux observés pendant la partie, dont le secret était caché.
+
+Les cinq contrôles d’interface sont validés sur les configurations testées. Voir le [dossier du testeur API et son mode d’emploi](testeur-api/) pour relancer les scénarios et consulter le bilan détaillé.
 
 ### Préparation PWA — 15 décembre 2026 — version 1.3.0 / API 0.2
 
